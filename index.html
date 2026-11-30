@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101412" />
+  <meta name="description" content="MAKD SHOP: calzado, tacos, gorras y accesorios deportivos." />
+  <title>MAKD SHOP | Deporte con estilo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="topline"><span>⌖ Centro Comercial Alta Vista II · Local 163 · Puerto Ordaz</span><span>Envíos y retiro en tienda</span></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MAKD SHOP inicio"><span class="brand-mark">M</span><span>MAKD <b>SHOP</b></span></a>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar productos, marcas o categorías..." aria-label="Buscar productos"></label>
+    <nav class="header-actions"><a href="#benefits">Atención</a><button class="cart-trigger" id="openCart">Bolsa <span id="cartCount">0</span></button></nav>
+  </header>
+  <nav class="category-nav" aria-label="Categorías">
+    <button class="nav-category active" data-category="Todos">Todo</button>
+    <button class="nav-category" data-category="Zapatos">Zapatos</button>
+    <button class="nav-category" data-category="Tacos">Tacos</button>
+    <button class="nav-category" data-category="Gorras">Gorras</button>
+    <button class="nav-category" data-category="Medias">Medias</button>
+    <button class="nav-category" data-category="Accesorios">Accesorios</button>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> NUEVA TEMPORADA · MAKD SHOP</p>
+        <h1>MUÉVETE<br>CON <em>ACTITUD.</em></h1>
+        <p class="hero-description">Tu próximo nivel empieza con el equipo correcto. Encuentra tu estilo dentro y fuera de la cancha.</p>
+        <a class="button button-lime" href="#catalog">Explorar colección <span>↗</span></a>
+        <div class="hero-note"><span class="lime-dot"></span> Estilo que se mueve contigo</div>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Zapatillas deportivas en una composición de estudio">
+        <div class="visual-glow"></div>
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="Zapatilla deportiva roja en fotografía de producto">
+        <div class="visual-tag"><small>MAKD SELECTION</small><strong>RUN YOUR WAY.</strong></div>
+      </div>
+      <div class="hero-index">01 <span>/</span> 03</div>
+    </section>
+    <section class="benefits" id="benefits">
+      <article><span class="benefit-icon">↗</span><div><b>Compra fácil</b><small>Atención personalizada</small></div></article>
+      <article><span class="benefit-icon">◇</span><div><b>Compra con confianza</b><small>Disponibilidad por confirmar</small></div></article>
+      <article><span class="benefit-icon">▣</span><div><b>Pago flexible</b><small>Pago Móvil · Cashea*</small></div></article>
+      <article><span class="benefit-icon">⌖</span><div><b>Retiro o envío</b><small>Consulta cobertura</small></div></article>
+    </section>
+    <section class="section category-section">
+      <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU ESTILO</p><h2>Compra por categoría</h2></div><span class="heading-mark">01 — CATEGORÍAS</span></div>
+      <div class="category-cards">
+        <button class="category-card shoes" data-category="Zapatos"><span>01</span><b>Zapatos</b><small>Para cada paso</small></button>
+        <button class="category-card boots" data-category="Tacos"><span>02</span><b>Tacos</b><small>Domina la cancha</small></button>
+        <button class="category-card caps" data-category="Gorras"><span>03</span><b>Gorras</b><small>Completa tu look</small></button>
+        <button class="category-card socks" data-category="Medias"><span>04</span><b>Medias</b><small>Detalles que cuentan</small></button>
+        <button class="category-card gear" data-category="Accesorios"><span>05</span><b>Accesorios</b><small>Todo suma</small></button>
+      </div>
+    </section>
+    <section class="section catalog-section" id="catalog">
+      <div class="section-heading catalog-heading"><div><p class="eyebrow">SELECCIÓN MAKD</p><h2>Productos destacados</h2></div><span class="heading-mark" id="resultCount">MUESTRA DE DISEÑO</span></div>
+      <div class="product-grid" id="productGrid"></div>
+      <p class="demo-note">* Productos, fotografías y precios ilustrativos para esta primera versión. El catálogo real se conectará al inventario de MAKD SHOP en NEXOSS.</p>
+    </section>
+    <section class="payment-banner">
+      <div><p class="eyebrow">COMPRA A TU MANERA</p><h2>Tu compra.<br><em>Tus facilidades.</em></h2><p>Estamos preparando los métodos de pago para que comprar sea más sencillo.</p></div>
+      <div class="payment-options"><div class="payment-option"><strong>Pago Móvil</strong><small>Confirmación segura al integrar el servicio</small></div><div class="payment-option cashea"><strong>cashea<span>®</span></strong><small>Compra en cuotas, sujeto a aprobación e integración</small></div></div>
+    </section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">M</span><span>MAKD <b>SHOP</b></span></a><p>Deporte con estilo. <span>© MAKD SHOP</span></p></footer>
+  <div class="cart-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras" aria-hidden="true">
+    <div class="cart-head"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Mi bolsa</h2></div><button id="closeCart" aria-label="Cerrar carrito">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Tu bolsa está esperando algo increíble.</p></div>
+    <div class="cart-foot"><div class="cart-total"><span>Subtotal ilustrativo</span><strong id="cartTotal">$0.00</strong></div><button class="button button-lime checkout-button" id="checkoutButton">Continuar <span>↗</span></button><small>La compra y los pagos reales se habilitarán al integrar NEXOSS y los proveedores de pago.</small></div>
+  </aside>
+  <script src="/app.js"></script>
+</body>
+</html>
