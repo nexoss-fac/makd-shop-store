@@ -2,7 +2,7 @@ const products = [
   {id:1,name:"Runner Street Pro",category:"Zapatos",price:89,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",tag:"Destacado"},
   {id:2,name:"Taco Velocity FG",category:"Tacos",price:79,image:"https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=80",tag:"Cancha"},
   {id:3,name:"Gorra Urban Classic",category:"Gorras",price:28,image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?auto=format&fit=crop&w=700&q=80",tag:"Estilo"},
-  {id:4,name:"Medias Sport Crew",category:"Medias",price:12,image:"https://images.unsplash.com/photo-1586350977771-b3b0afv?auto=format&fit=crop&w=700&q=80",tag:"Esencial"},
+  {id:4,name:"Medias Sport Crew",category:"Medias",price:12,image:"https://images.unsplash.com/photo-1582966772680-860e372bb558?auto=format&fit=crop&w=700&q=80",tag:"Esencial"},
   {id:5,name:"Training Essentials",category:"Accesorios",price:24,image:"https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80",tag:"Training"},
   {id:6,name:"Daily Motion",category:"Zapatos",price:95,image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",tag:"Nuevo"},
   {id:7,name:"Football Control",category:"Tacos",price:84,image:"https://images.unsplash.com/photo-1511886929837-354d827aae26?auto=format&fit=crop&w=700&q=80",tag:"Fútbol"},
