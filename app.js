@@ -43,11 +43,12 @@ async function loadCatalog(){
 let cart=[];
 const grid=document.getElementById("productGrid");
 const search=document.getElementById("searchInput");
+function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function renderProducts(){
  const term=search.value.trim().toLowerCase();
  const visible=products.filter(p=>(selectedCategory==="Todos"||p.category===selectedCategory)&&(!term||[p.name,p.category].some(v=>v.toLowerCase().includes(term))));
  document.getElementById("resultCount").textContent=visible.length+" PRODUCTOS";
- grid.innerHTML=visible.length?visible.map(p=>`<article class="product-card"><div class="product-image"><span class="product-badge">${p.tag}</span><img src="${p.image}" alt="" loading="lazy"></div><div class="product-info"><span class="product-category">${p.category}</span><h3>${p.name}</h3><div class="product-bottom"><span class="product-price">$ ${p.price.toFixed(2)}</span><button class="add-button" data-add="${p.id}">+ Agregar</button></div></div></article>`).join(""):'<p class="empty-cart">No hay productos disponibles con esos filtros.</p>';
+ grid.innerHTML=visible.length?visible.map(p=>`<article class="product-card"><div class="product-image">${p.tag?`<span class="product-badge">${escapeHTML(p.tag)}</span>`:""}${p.image?`<img src="${escapeHTML(p.image)}" alt="${escapeHTML(p.name)}" loading="lazy">`:""}</div><div class="product-info"><span class="product-category">${escapeHTML(p.category)}</span><h3>${escapeHTML(p.name)}</h3><div class="product-bottom"><span class="product-price">$ ${p.price.toFixed(2)}</span><button class="add-button" data-add="${escapeHTML(p.id)}">+ Agregar</button></div></div></article>`).join(""):'<p class="empty-cart">No hay productos disponibles con esos filtros.</p>';
 }
 function renderCart(){
  document.getElementById("cartCount").textContent=cart.reduce((n,item)=>n+item.qty,0);
