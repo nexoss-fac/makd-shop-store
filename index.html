@@ -18,14 +18,7 @@
     <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar productos, marcas o categorías..." aria-label="Buscar productos"></label>
     <nav class="header-actions"><a href="#benefits">Atención</a><button class="cart-trigger" id="openCart">Bolsa <span id="cartCount">0</span></button></nav>
   </header>
-  <nav class="category-nav" aria-label="Categorías">
-    <button class="nav-category active" data-category="Todos">Todo</button>
-    <button class="nav-category" data-category="Zapatos">Zapatos</button>
-    <button class="nav-category" data-category="Tacos">Tacos</button>
-    <button class="nav-category" data-category="Gorras">Gorras</button>
-    <button class="nav-category" data-category="Medias">Medias</button>
-    <button class="nav-category" data-category="Accesorios">Accesorios</button>
-  </nav>
+  <nav class="category-nav" id="categoryNav" aria-label="Categorías"></nav>
   <main>
     <section class="hero">
       <div class="hero-copy">
@@ -35,46 +28,43 @@
         <a class="button button-lime" href="#catalog">Explorar colección <span>↗</span></a>
         <div class="hero-note"><span class="lime-dot"></span> Estilo que se mueve contigo</div>
       </div>
-      <div class="hero-visual" role="img" aria-label="Zapatillas deportivas en una composición de estudio">
+      <div class="hero-visual" aria-label="Selección MAKD Shop">
         <div class="visual-glow"></div>
-        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=85" alt="Zapatilla deportiva roja en fotografía de producto">
-        <div class="visual-tag"><small>MAKD SELECTION</small><strong>RUN YOUR WAY.</strong></div>
+        <span class="hero-art" aria-hidden="true">M</span><img id="heroPhoto" alt="" hidden>
+        <div class="visual-tag"><small>SELECCIÓN MAKD</small><strong id="heroLabel">En movimiento.</strong></div>
       </div>
       <div class="hero-index">01 <span>/</span> 03</div>
     </section>
     <section class="benefits" id="benefits">
       <article><span class="benefit-icon">↗</span><div><b>Compra fácil</b><small>Atención personalizada</small></div></article>
-      <article><span class="benefit-icon">◇</span><div><b>Compra con confianza</b><small>Disponibilidad por confirmar</small></div></article>
-      <article><span class="benefit-icon">▣</span><div><b>Pago flexible</b><small>Pago Móvil · Cashea*</small></div></article>
+      <article><span class="benefit-icon">◇</span><div><b>Compra con confianza</b><small>Existencias consultadas en NEXOSS</small></div></article>
+      <article><span class="benefit-icon">▣</span><div><b>Pago flexible</b><small>Consulta las formas de pago</small></div></article>
       <article><span class="benefit-icon">⌖</span><div><b>Retiro o envío</b><small>Consulta cobertura</small></div></article>
     </section>
-    <section class="section category-section">
-      <div class="section-heading"><div><p class="eyebrow">ENCUENTRA TU ESTILO</p><h2>Compra por categoría</h2></div><span class="heading-mark">01 — CATEGORÍAS</span></div>
-      <div class="category-cards">
-        <button class="category-card shoes" data-category="Zapatos"><span>01</span><b>Zapatos</b><small>Para cada paso</small></button>
-        <button class="category-card boots" data-category="Tacos"><span>02</span><b>Tacos</b><small>Domina la cancha</small></button>
-        <button class="category-card caps" data-category="Gorras"><span>03</span><b>Gorras</b><small>Completa tu look</small></button>
-        <button class="category-card socks" data-category="Medias"><span>04</span><b>Medias</b><small>Detalles que cuentan</small></button>
-        <button class="category-card gear" data-category="Accesorios"><span>05</span><b>Accesorios</b><small>Todo suma</small></button>
-      </div>
-    </section>
     <section class="section catalog-section" id="catalog">
-      <div class="section-heading catalog-heading"><div><p class="eyebrow">SELECCIÓN MAKD</p><h2>Productos destacados</h2></div><span class="heading-mark" id="resultCount">MUESTRA DE DISEÑO</span></div>
+      <div class="section-heading catalog-heading"><div><p class="eyebrow">SELECCIÓN MAKD</p><h2>Catálogo disponible</h2></div><span class="heading-mark" id="resultCount"></span></div>
+      <p id="catalogStatus" class="catalog-status" role="status"></p>
+      <p id="catalogFeedback" class="sr-only" role="status"></p>
+      <div class="catalog-tools">
+        <label>Talla <select id="sizeFilter"><option value="">Todas las tallas</option></select></label>
+        <label>Orden <select id="sortFilter"><option value="name">Por nombre</option><option value="price-asc">Menor precio</option><option value="price-desc">Mayor precio</option></select></label>
+        <button id="retryCatalog" type="button" class="button button-lime" hidden>Reintentar</button>
+      </div>
       <div class="product-grid" id="productGrid"></div>
-      <p class="demo-note">* Productos, fotografías y precios ilustrativos para esta primera versión. El catálogo real se conectará al inventario de MAKD SHOP en NEXOSS.</p>
+      <button id="moreProducts" type="button" class="button button-lime more-products" hidden>Ver más productos</button>
     </section>
     <section class="payment-banner">
-      <div><p class="eyebrow">COMPRA A TU MANERA</p><h2>Tu compra.<br><em>Tus facilidades.</em></h2><p>Estamos preparando los métodos de pago para que comprar sea más sencillo.</p></div>
-      <div class="payment-options"><div class="payment-option"><strong>Pago Móvil</strong><small>Confirmación segura al integrar el servicio</small></div><div class="payment-option cashea"><strong>cashea<span>®</span></strong><small>Compra en cuotas, sujeto a aprobación e integración</small></div></div>
+      <div><p class="eyebrow">COMPRA A TU MANERA</p><h2>Tu compra.<br><em>Tus facilidades.</em></h2><p>Arma tu pedido y consulta disponibilidad, formas de pago y entrega con la tienda. La web no recibe pagos.</p></div>
+      <div class="payment-options"><div class="payment-option"><strong>Pago Móvil</strong><small>Consulta con la tienda antes de transferir</small></div><div class="payment-option cashea"><strong>cashea<span>®</span></strong><small>Cuotas sujetas a aprobación. Sin cobro en esta web.</small></div></div>
     </section>
   </main>
   <footer><a class="brand" href="#"><span class="brand-mark">M</span><span>MAKD <b>SHOP</b></span></a><p>Deporte con estilo. <span>© MAKD SHOP</span></p></footer>
-  <div class="cart-backdrop" id="cartBackdrop"></div>
-  <aside class="cart-panel" id="cartPanel" aria-label="Carrito de compras" aria-hidden="true">
+  <dialog class="cart-panel" id="cartPanel" aria-label="Carrito de compras">
     <div class="cart-head"><div><p class="eyebrow">TU SELECCIÓN</p><h2>Mi bolsa</h2></div><button id="closeCart" aria-label="Cerrar carrito">✕</button></div>
     <div id="cartItems" class="cart-items"><p class="empty-cart">Tu bolsa está esperando algo increíble.</p></div>
-    <div class="cart-foot"><div class="cart-total"><span>Subtotal ilustrativo</span><strong id="cartTotal">$0.00</strong></div><button class="button button-lime checkout-button" id="checkoutButton">Continuar <span>↗</span></button><small>La compra y los pagos reales se habilitarán al integrar NEXOSS y los proveedores de pago.</small></div>
-  </aside>
+    <div class="cart-foot"><div class="cart-total"><span>Subtotal consultado</span><strong id="cartTotal">$0.00</strong></div><button class="button button-lime checkout-button" id="checkoutButton">Copiar pedido</button><small>La bolsa no reserva inventario ni procesa pagos. Confirma con la tienda antes de pagar.</small></div>
+    <p id="cartStatus" role="status"></p><textarea id="orderText" aria-label="Resumen del pedido" rows="5" readonly hidden></textarea><a id="whatsappLink" class="button button-lime" target="_blank" rel="noopener" hidden>Abrir WhatsApp</a>
+  </dialog>
   <script src="/app.js"></script>
 </body>
 </html>
