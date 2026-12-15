@@ -23,3 +23,33 @@
 .cart-row{grid-template-columns:minmax(0,1fr) auto}
 #cartStatus{font-size:.85rem;color:#d5dfd6}
 @media(max-width:600px){.product-bottom{align-items:flex-start;flex-direction:column;gap:.35rem}.variant-label select{font-size:.8rem}.product-image{height:145px}.hero-art{font-size:14rem}}
+/* MAKD Shop · Marfil / Carbón / Lima */
+:root{--lime:#c7f34a;--ink:#171918;--ivory:#f7f6f1;--white:#fff;--dark-line:#434641}
+body{background:var(--ivory);color:var(--ink)}
+.topline,.site-header,.category-nav,footer,.cart-panel,.payment-banner{background:var(--ink);color:#fff;--line:var(--dark-line)}
+.search,.payment-option{background:#272a27}
+.review-banner{background:#eae8df;color:var(--ink)}
+.hero{background:var(--ivory);min-height:380px;border-bottom:1px solid #e7e4d9}
+.hero:before,.hero-index,.visual-glow{display:none}
+.hero h1{font-size:clamp(2.65rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.05em}
+.hero .eyebrow,.catalog-heading .eyebrow{color:#424842}
+.hero-description,.hero-note,.catalog-status,.heading-mark{color:#4d544e}
+.hero-art{color:#eae7dc}
+.hero-visual img{border-radius:1rem}
+.visual-tag{background:var(--ink);color:white}
+.benefits{background:#eeece4;color:var(--ink);--line:#d9d6cb;--muted:#4d544e}
+.benefit-icon{color:#434942}
+.catalog-section{padding-top:3rem}
+.catalog-tools select,.variant-label select{background:#fff;border-color:#777d70}
+.variant-label select:focus,.catalog-tools select:focus{border-color:#586619;outline:2px solid var(--lime)}
+.product-grid{gap:clamp(.6rem,1.4vw,1.25rem)}
+.product-card{background:#fffdf8;border:1px solid #dedbd0;border-radius:.85rem}
+.product-image{background:#f1efe8}
+.product-category{color:#515a51;font-size:.72rem}
+.product-info h3{font-size:1rem}
+.button-lime,.add-button,.add-button:hover{background:var(--lime);color:var(--ink)}
+.button-lime:hover,.add-button:hover{background:#b9e73e}
+.add-button{font-size:.83rem;padding:.65rem .75rem}
+:focus-visible{outline:2px solid #687c22}
+.site-header :focus-visible,.category-nav :focus-visible,.cart-panel :focus-visible{outline-color:var(--lime)}
+@media(max-width:600px){.hero{min-height:0}.hero h1{font-size:2.8rem}.product-image{height:145px}.product-info h3{font-size:.91rem}.add-button{width:100%}.catalog-section{padding-top:2rem}}
