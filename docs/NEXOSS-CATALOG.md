@@ -1,43 +1,9 @@
-# Integración del catálogo MAKD SHOP ↔ NEXOSS
+# MAKD Shop y NEXOSS
 
-## Estado
-El frontend consulta `GET /api/catalog` (gateway serverless). Está implementado en este repositorio pero **no hay conexión activa** hasta configurar y validar un endpoint autenticado y exclusivo de MAKD SHOP en NEXOSS.
+El servidor consulta el servicio NEXOSS por HTTPS con una credencial privada de lectura, ligada al tenant MAKD Shop. El navegador utiliza los endpoints del mismo sitio `/api/catalog` y `/api/image`; no recibe la credencial ni datos contables. El destino de las consultas está fijado al servicio oficial.
 
-## Contrato exigido al backend NEXOSS
-NEXOSS debe exponer un endpoint HTTPS de solo lectura, autenticado mediante credencial de servidor (no en el navegador). La empresa/tenant debe derivarse de la credencial y comprobarse en el servidor; nunca confiar en un parámetro de empresa enviado por el navegador.
+Solo se muestra mercancía con unidades disponibles y precio positivo. Cada variante mantiene talla, color, precio y disponibilidad. Las imágenes ya guardadas en NEXOSS se solicitan individualmente. No se vuelcan fotos como base64 en el catálogo.
 
-Respuesta:
-```json
-{
-  "success": true,
-  "company": "MAKD SHOP",
-  "products": [
-    {
-      "id": "sku-real",
-      "name": "Nombre real",
-      "category": "Zapatos",
-      "price": 50,
-      "stock": 3,
-      "image": "https://ejemplo.com/foto.jpg",
-      "variants": []
-    }
-  ]
-}
-```
+Render: build `npm ci && npm test`; start `npm start`; health `/health`. Las variables se configuran en el servicio, no en el repositorio. Vercel: se conserva el proxy `api/` original.
 
-La respuesta solo debe incluir productos publicados y disponibles de la empresa autorizada. Los precios deben usar la moneda acordada. La API debe tratar tallas y colores como variantes reales de inventario, no como existencias agregadas engañosas.
-
-## Variables en Vercel (solo servidor)
-- `NEXOSS_CATALOG_URL`: URL HTTPS del nuevo endpoint protegido y con aislamiento de empresa, **no** la ruta heredada `/api/catalog/products`.
-- `NEXOSS_STOREFRONT_TOKEN`: credencial de alcance mínimo, lectura de catálogo únicamente.
-
-No utilizar `VITE_`, `NEXT_PUBLIC_`, ni exponer estos secretos al navegador.
-
-## Pendientes de validación
-1. Inspeccionar las tablas reales, IDs de empresa, permisos y modelo de variantes en la versión desplegada de NEXOSS.
-2. Implementar endpoint de catálogo aislado por tenant en rama de trabajo de NEXOSS; pruebas de acceso cruzado y sin credenciales.
-3. Desplegarlo tras revisión y configurar variables en Vercel.
-4. Verificar stock real, tallas, fotos, precios y fallos de conexión.
-5. Checkout y reserva/descuento transaccional de inventario son una fase posterior. El carrito actual no confirma ventas.
-
-**Seguridad:** no conectar Neon desde el navegador, no publicar DATABASE_URL ni claves, no modificar producción durante la preparación.
+La bolsa verifica precio y cantidad al preparar el pedido y avisa si hubo cambios. No reserva el producto, no cobra ni crea facturas. Pago Móvil o Cashea se confirman con la tienda fuera de la web hasta implementar el cobro con un flujo verificable.
